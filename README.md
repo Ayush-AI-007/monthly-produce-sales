@@ -1,74 +1,78 @@
-import pandas as pd
-import matplotlib.pyplot as plt
-import os
+A **README file** describes the purpose, usage, and setup of a code project. Here’s a suitable README for the provided script, which loads monthly sales data, creates visualizations, and saves them as images:
 
-# --- 1. Load Data ---
-# Load the dataset from the CSV file
-try:
-    df = pd.read_csv('data/monthly_sales_data.csv')
-except FileNotFoundError:
-    print("Error: 'data/monthly_sales_data.csv' not found.")
-    print("Please make sure the CSV file is in the 'data' directory.")
-    exit()
+***
 
-# --- 2. Data Preparation ---
-# Ensure 'Month' is treated as a categorical variable in chronological order
-month_order = ['January', 'February', 'March', 'April', 'May', 'June']
-df['Month'] = pd.Categorical(df['Month'], categories=month_order, ordered=True)
+# Monthly Sales Data Visualization
 
-# Create the output directory if it doesn't exist
-output_dir = 'visualizations'
-if not os.path.exists(output_dir):
-    os.makedirs(output_dir)
+This project analyzes monthly sales data from a CSV file and generates three visualizations: a bar chart of units sold by product, a line chart of revenue trend by month, and a pie chart of revenue contribution by product category.
 
-# --- 3. Generate Visualizations ---
+***
 
-# Visualization 1: Bar Chart - Total Sales by Product
-print("Generating Bar Chart: Sales by Product...")
-sales_by_product = df.groupby('Product')['Units Sold'].sum().sort_values(ascending=False)
+### Project Structure
 
-plt.figure(figsize=(10, 6))
-sales_by_product.plot(kind='bar', color='skyblue')
-plt.title('Total Units Sold by Product', fontsize=16)
-plt.xlabel('Product', fontsize=12)
-plt.ylabel('Total Units Sold', fontsize=12)
-plt.xticks(rotation=45, ha='right')
-plt.grid(axis='y', linestyle='--', alpha=0.7)
-plt.tight_layout() # Adjust layout to make room for labels
-plt.savefig(os.path.join(output_dir, 'sales_by_product_bar_chart.png'))
-print("Saved 'sales_by_product_bar_chart.png'")
+- **data/monthly_sales_data.csv** — Input dataset containing sales records.
+- **visualizations/** — Output directory where generated charts are saved:
+  - `sales_by_product_bar_chart.png`
+  - `monthly_revenue_trend_line_chart.png`
+  - `category_contribution_pie_chart.png`
+- **main_script.py** — Main Python script for analysis and visualization.
 
-# Visualization 2: Line Chart - Monthly Revenue Trend
-print("Generating Line Chart: Monthly Revenue Trend...")
-monthly_revenue = df.groupby('Month')['Revenue'].sum()
+***
 
-plt.figure(figsize=(10, 6))
-monthly_revenue.plot(kind='line', marker='o', color='green', linestyle='-')
-plt.title('Monthly Revenue Trend', fontsize=16)
-plt.xlabel('Month', fontsize=12)
-plt.ylabel('Total Revenue ($)', fontsize=12)
-plt.grid(True, linestyle='--', alpha=0.7)
-plt.xticks(rotation=0)
-plt.tight_layout()
-plt.savefig(os.path.join(output_dir, 'monthly_revenue_trend_line_chart.png'))
-print("Saved 'monthly_revenue_trend_line_chart.png'")
+### How to Use
 
+1. **Prepare Data**
+   - Place the `monthly_sales_data.csv` file in the `data` directory.   
+     The file should contain columns: `Month`, `Product`, `Category`, `Units Sold`, and `Revenue`.
 
-# Visualization 3: Pie Chart - Revenue Contribution by Category
-print("Generating Pie Chart: Product Category Contribution...")
-revenue_by_category = df.groupby('Category')['Revenue'].sum()
+2. **Run the Script**
+   - Execute the Python script:
+     ```python
+     python main_script.py
+     ```
+   - The script reads the CSV file, processes the data, and generates charts in the `visualizations` directory.
 
-plt.figure(figsize=(8, 8))
-plt.pie(revenue_by_category, labels=revenue_by_category.index, autopct='%1.1f%%',
-        startangle=140, colors=['gold', 'lightcoral'])
-plt.title('Revenue Contribution by Product Category', fontsize=16)
-plt.ylabel('') # Hides the 'Revenue' label on the y-axis
-plt.axis('equal')  # Equal aspect ratio ensures that pie is drawn as a circle.
-plt.savefig(os.path.join(output_dir, 'category_contribution_pie_chart.png'))
-print("Saved 'category_contribution_pie_chart.png'")
+3. **Visualizations**
+   - The following charts are created:
+     - **Bar Chart:** Total units sold by each product.
+     - **Line Chart:** Monthly revenue trend (January to June).
+     - **Pie Chart:** Revenue contribution by product category.
 
+***
 
-# Display the charts
-print("\nDisplaying all charts...")
-plt.show()
-print("Done.")
+### Requirements
+
+- Python 3.x
+- **Required packages:**  
+  - pandas  
+  - matplotlib  
+
+Install dependencies using:
+```python
+pip install pandas matplotlib
+```
+
+***
+
+### Error Handling
+
+- If the input file is not found, the script will display an error message and terminate.
+
+***
+
+### Customization
+
+- Update or expand the month list in the code for data beyond January–June.
+- Add/remove product categories as necessary in your dataset.
+
+***
+
+### Contact
+
+For issues or suggestions, please create an issue or pull request on the project repository.
+
+***
+
+**End of file.**
+
+This README provides usage, setup, and context for users and developers working with the script and dataset.
